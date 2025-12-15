@@ -1,0 +1,163 @@
+<app-header/>
+<app-banner/>
+<section class="container-fluid mb-5 ">
+      <div class="row ">
+          <div class="col">
+            <form class=""  [formGroup]="perfil" (ngSubmit)="enviarMensagem()" >
+              <div class="row">
+                
+                <div class="col-md d-flex Campo">
+                  <div class="form-group d-flex Campo">
+                    
+                    <div class="py-3 px-4">
+                      <label>Para quando</label>
+                      <input type="date" class="form-control checkin_date" formControlName="dataIn" placeholder="Escolher data">
+                      
+                      <div *ngIf="perfil.get('dataIn')?.invalid && perfil.get('dataIn')?.touched">
+                        <small *ngIf="perfil.get('dataIn')?.errors?.['required']" class="text-warning">Data de entrada é obrigatória.</small>
+                      </div>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                 <div class="col-md d-flex Campo">
+                  <div class="form-group">
+                    <div class="py-3 px-4">
+                      <label>Quantos dias</label>
+                      <div class="form-field">
+                        <select class="form-select" formControlName="day">
+                          <option value="">Escolher</option>
+                          <option value="1 dia">1 dia</option>
+                          <option value="2 dias">2 dias</option>
+                          <option value="3 dias">3 dias</option>
+                          <option value="Segunda-Sábado">Segunda-Sábado</option>
+                        </select>
+                         <div *ngIf="perfil.get('day')?.invalid && perfil.get('day')?.touched">
+                          <small class="text-warning">*Campo obrigatório.</small>
+                        </div>
+                        
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md d-flex Campo">
+                  <div class="form-group">
+                    <div class="py-3 px-4">
+                      <label>Serviços</label>
+                      <div class="form-field">
+                        <select class="form-select" formControlName="service">
+                          <option value="">Escolher</option>
+                          <option value="Transfer aeroporto ↔ destino 15.000 – 20.000 Kz por viagem">Transfer aeroporto ↔ destino 15.000 – 20.000 Kz por viagem </option>
+                          <option value="Contrato Mensal 350.000 – 1.200.000 Kz/mês">Contrato Mensal 350.000 – 1.200.000 Kz/mês</option>
+                          <option value="Eventos Corporativos 60.000 – 120.000 Kz por diária">Eventos Corporativos 60.000 – 120.000 Kz por diária</option>
+                          <option value="Viagens Interprovinciais 500.000 – 650.000 Kz">Viagens Interprovinciais 500.000 – 650.000 Kz</option>
+                        </select>
+                        <div *ngIf="perfil.get('service')?.invalid && perfil.get('service')?.touched">
+                          <small class="text-warning">*Campo obrigatório.</small>
+                        </div>
+                        
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md d-flex Campo">
+                  <div class="form-group d-flex my-auto">
+                    
+                    <button type="submit" class="btn btn-dark bg-button"  [disabled]="perfil.invalid">Reservar</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+          </div>
+         <p class="fw-light" style="font-size: smaller;"><span class="text-danger">*</span>Diz-nos quando precisará dos nossos Serviços</p>
+      </div>
+
+</section>
+
+
+<section class="container my-5" id="sobre">
+    <h2 class="text-center">Sobre nós</h2>
+    <article class="content-about">
+        <p>Na nossa empresa, acreditamos que mobilidade corporativa é mais do que transportar pessoas — <strong>é entregar confiança, conforto e excelência em cada percurso</strong>.
+Criámos um serviço de transporte executivo pensado exclusivamente para empresas que valorizam pontualidade, segurança e uma experiência premium.</p>
+
+<p>Com uma viatura Toyota Hiace equipada para proporcionar o máximo conforto, oferecemos soluções de transporte que se ajustam às necessidades de executivos, equipas de trabalho, convidados corporativos e parceiros de negócios.</p>
+    </article>
+    <article class="text-center">
+        <button class="btn btn-dark" routerLink="sobre_nos">Ler mais</button>
+    </article>
+
+</section>
+
+<section class="container-fluid my-5 bg-dark text-white" id="servicos">
+    <h2 class="text-center py-3">Nossos Serviços</h2>
+    <article class="text-center">
+        
+   <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 d-flex justify-content-around p-2">
+    
+    <div class=" col card mb-4" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Transfer aeroporto ↔ destino</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">15.000 – 20.000 Kz por viagem</h6>
+    <p class="card-text text-start"><i class="fa-solid fa-id-card"></i> Motorista profissional</p>
+    <p class="card-text text-start"><i class="fa-solid fa-car"></i> Viatura limpa e climatizada</p>
+    <p class="card-text text-start"><i class="fa-solid fa-bottle-water"></i> Água mineral gratuita</p>
+    <p class="card-text text-start"><i class="fa-solid fa-clock"></i> Serviço pontual e discreto</p>
+    
+  </div>
+    </div>
+    
+     <div class=" col card mb-4" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Contrato Mensal</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary"> 350.000 – 1.200.000 Kz/mês</h6>
+    <p class="card-text text-start"><i class="fa-solid fa-id-card"></i> Motorista profissional</p>
+    <p class="card-text text-start"><i class="fa-solid fa-car"></i> Viatura limpa e climatizada</p>
+    <p class="card-text text-start"><i class="fa-solid fa-bottle-water"></i> Água mineral gratuita</p>
+    <p class="card-text text-start"><i class="fa-solid fa-clock"></i> Serviço pontual e discreto</p>
+  </div>
+    </div>
+    
+     <div class=" col card mb-4" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Eventos Corporativos</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">60.000 – 120.000 Kz por diária</h6>
+    <p class="card-text text-start"><i class="fa-solid fa-id-card"></i> Motorista profissional</p>
+    <p class="card-text text-start"><i class="fa-solid fa-car"></i> Viatura limpa e climatizada</p>
+    <p class="card-text text-start"><i class="fa-solid fa-bottle-water"></i> Água mineral gratuita</p>
+    <p class="card-text text-start"><i class="fa-solid fa-clock"></i> Serviço pontual e discreto</p>
+  </div>
+    </div>
+    <div class=" col card mb-4" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Viagens Intermunicipais</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary"> 150.000 – 250.000 Kz</h6>
+    <p class="card-text text-start"><i class="fa-solid fa-id-card"></i> Motorista profissional</p>
+    <p class="card-text text-start"><i class="fa-solid fa-car"></i> Viatura limpa e climatizada</p>
+    <p class="card-text text-start"><i class="fa-solid fa-bottle-water"></i> Água mineral gratuita</p>
+    <p class="card-text text-start"><i class="fa-solid fa-clock"></i> Serviço pontual e discreto</p>
+  </div>
+    </div>
+   
+     <div class=" col card mb-4" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Viagens Interprovinciais</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary"> 500.000 – 650.000 Kz</h6>
+    <p class="card-text text-start"><i class="fa-solid fa-id-card"></i> Motorista profissional</p>
+    <p class="card-text text-start"><i class="fa-solid fa-car"></i> Viatura limpa e climatizada</p>
+    <p class="card-text text-start"><i class="fa-solid fa-bottle-water"></i> Água mineral gratuita</p>
+    <p class="card-text text-start"><i class="fa-solid fa-clock"></i> Serviço pontual e discreto</p>
+  </div>
+    </div>
+   </div>
+  
+    </article>
+</section>
+
+<app-footer/>

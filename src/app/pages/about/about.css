@@ -1,0 +1,11 @@
+.content-about p{
+    text-indent: 15px;
+    text-align: justify;
+}
+
+h5{
+    font-style: italic;
+}
+h6{
+    font-weight: 600;
+}

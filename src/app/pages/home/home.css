@@ -1,0 +1,17 @@
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .d-flex.Campo{
+        display: block !important;
+       
+    }
+ 
+ button[type="submit"]{
+    width: 100%;
+  }
+  }
+
+  .content-about{
+    text-indent: 15px;
+    text-align: justify;
+  }
